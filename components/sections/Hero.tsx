@@ -26,8 +26,8 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-24 pb-20 w-full">
-        <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-20">
+      <div className="relative max-w-6xl mx-auto px-6 pt-20 sm:pt-24 pb-16 sm:pb-20 w-full">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-8 sm:gap-12 lg:gap-20">
           {/* Left: text content */}
           <motion.div
             initial="hidden"
@@ -73,7 +73,7 @@ export default function Hero() {
             <motion.div
               variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-              className="max-w-xl mb-12"
+              className="max-w-xl mb-8 sm:mb-12"
             >
               <p className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-1.5">
                 I started as an engineer. Then data stole my heart.
@@ -87,18 +87,18 @@ export default function Hero() {
             <motion.div
               variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4"
             >
               <button
                 onClick={() => scrollTo("#projects")}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-full hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all duration-200"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 w-full sm:w-auto bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-full hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all duration-200"
               >
                 View Projects
                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
               <button
                 onClick={() => scrollTo("#contact")}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-full hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 w-full sm:w-auto border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-full hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200"
               >
                 Get in Touch
               </button>
@@ -112,7 +112,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
             className="flex-shrink-0 flex justify-center lg:justify-end"
           >
-            <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
+            <div className="relative w-40 h-40 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
               {/* Decorative ring */}
               <div className="absolute inset-0 rounded-full border-2 border-blue-100 dark:border-blue-900/50 scale-110" />
               {/* Glow */}

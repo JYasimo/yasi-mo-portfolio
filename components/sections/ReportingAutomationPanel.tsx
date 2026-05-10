@@ -3,7 +3,14 @@
 import { motion } from "framer-motion";
 import PanelScrollBody from "@/components/ui/PanelScrollBody";
 
-const tools = ["Python", "NLP", "VM", "PowerShell", "ML", "Power Automate"];
+const tools = ["Python", "NLP", "PowerShell", "Power Automate", "Machine Learning", "VM"];
+
+const systemSteps = [
+  "NLP-based text classification",
+  "Automated preprocessing scripts",
+  "Workflow orchestration",
+  "Scheduled reporting automation",
+];
 
 export default function ReportingAutomationPanel({ onClose }: { onClose: () => void }) {
   return (
@@ -30,7 +37,7 @@ export default function ReportingAutomationPanel({ onClose }: { onClose: () => v
         <div className="flex-shrink-0 px-6 py-5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug max-w-sm mb-2.5">
-              ML-Powered Reporting Automation
+              Automated Operational Reporting System
             </h2>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700">
               🔒 Enterprise · Confidential
@@ -45,16 +52,46 @@ export default function ReportingAutomationPanel({ onClose }: { onClose: () => v
           </button>
         </div>
 
-        {/* Body */}
+        {/* Scrollable body */}
         <PanelScrollBody>
           <div className="px-6 py-8 space-y-8">
 
             <section>
               <SectionLabel>Overview</SectionLabel>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Built an NLP pipeline that automated classification of unstructured operational
-                data, improving reporting accuracy and surfacing patterns that manual processes
-                had missed.
+                Developed an internal automation workflow for operational reporting using NLP and
+                scripting tools to classify unstructured records and improve reporting consistency.
+              </p>
+            </section>
+
+            <hr className="border-slate-100 dark:border-slate-800" />
+
+            <section>
+              <SectionLabel>The System</SectionLabel>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                The pipeline combined:
+              </p>
+              <ul className="space-y-3 mb-5">
+                {systemSteps.map((step) => (
+                  <li key={step} className="flex items-center gap-3">
+                    <span className="flex-shrink-0 w-1 h-1 rounded-full bg-slate-400 dark:bg-slate-500 mt-0.5" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400">{step}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Designed to integrate into existing enterprise operational processes while reducing
+                manual handling.
+              </p>
+            </section>
+
+            <hr className="border-slate-100 dark:border-slate-800" />
+
+            <section>
+              <SectionLabel>Outcome</SectionLabel>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                The project improved visibility into recurring operational patterns and supported
+                faster, more scalable reporting workflows.
               </p>
             </section>
 

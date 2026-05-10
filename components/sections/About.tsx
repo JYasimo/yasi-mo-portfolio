@@ -34,7 +34,7 @@ export default function About() {
           <div className="grid md:grid-cols-[240px_1fr] lg:grid-cols-[280px_1fr_300px] gap-10 lg:gap-14 items-start">
             {/* Photo column */}
             <motion.div variants={itemVariants} className="flex justify-center md:justify-start">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-full md:h-auto md:aspect-square max-w-[280px]">
+              <div className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-full md:h-auto md:aspect-square max-w-[280px]">
                 <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl shadow-slate-200/60 dark:shadow-slate-900/60 ring-1 ring-slate-100 dark:ring-slate-800">
                   <Image
                     src="/images/profile2.jpg"

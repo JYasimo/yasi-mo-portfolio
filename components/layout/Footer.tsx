@@ -8,18 +8,12 @@ export default function Footer() {
         <p className="text-sm text-slate-400 dark:text-slate-500">
           © {year} {personal.name}. All rights reserved.
         </p>
-        <div className="flex items-center gap-5">
-          <a
-            href={`mailto:${personal.email}`}
-            className="text-sm text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-100 transition-colors"
-          >
-            Email
-          </a>
+        <div className="flex items-center gap-1">
           <a
             href={personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-100 transition-colors"
+            className="text-sm text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-100 transition-colors px-3 py-2.5 min-h-[44px] inline-flex items-center"
           >
             LinkedIn
           </a>
@@ -27,7 +21,7 @@ export default function Footer() {
             href={personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-100 transition-colors"
+            className="text-sm text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-100 transition-colors px-3 py-2.5 min-h-[44px] inline-flex items-center"
           >
             GitHub
           </a>

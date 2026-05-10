@@ -4,24 +4,39 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { personal } from "@/data";
 
+const FORMSPREE_URL = "https://formspree.io/f/xlgzopbj";
+
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const } },
 };
 
+type Status = "idle" | "sending" | "success" | "error";
+
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Enquiry from ${formState.name}`);
-    const body = encodeURIComponent(`${formState.message}\n\nFrom: ${formState.name}\nEmail: ${formState.email}`);
-    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    setStatus("sending");
+    try {
+      const response = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        body: new FormData(e.currentTarget),
+        headers: { Accept: "application/json" },
+      });
+      if (response.ok) {
+        setStatus("success");
+        setFormState({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -43,32 +58,21 @@ export default function Contact() {
             variants={itemVariants}
             className="text-3xl sm:text-4xl md:text-5xl font-light text-slate-900 dark:text-slate-50 leading-tight mb-6 text-balance"
           >
-            Let&apos;s work together.
+            Say hello.
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
             className="text-lg text-slate-500 dark:text-slate-400 mb-16 max-w-xl"
           >
-            Open to new opportunities, consulting engagements, and interesting conversations about data, AI, and everything in between.
+            I&apos;m always up for interesting conversations — whether it&apos;s a data challenge,
+            a project collaboration, or just swapping ideas about AI. Drop me a message and I&apos;ll
+            get back to you.
           </motion.p>
 
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
-            {/* Left: contact info */}
+            {/* Left: contact links */}
             <motion.div variants={itemVariants} className="space-y-6">
-              <a
-                href={`mailto:${personal.email}`}
-                className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-blue-100 dark:hover:border-blue-900/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all duration-200"
-              >
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-200 flex-shrink-0">
-                  <EnvelopeIcon className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-400 dark:text-slate-500 tracking-wider uppercase mb-0.5">Email</p>
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{personal.email}</p>
-                </div>
-              </a>
-
               <a
                 href={personal.linkedin}
                 target="_blank"
@@ -113,6 +117,7 @@ export default function Contact() {
                   </label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     required
                     value={formState.name}
@@ -127,6 +132,7 @@ export default function Contact() {
                   </label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     required
                     value={formState.email}
@@ -136,39 +142,55 @@ export default function Contact() {
                   />
                 </div>
               </div>
+
               <div>
                 <label htmlFor="message" className="block text-xs font-medium text-slate-500 dark:text-slate-400 tracking-wide mb-2">
                   Message
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={5}
                   required
                   value={formState.message}
                   onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
                   className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 dark:focus:border-blue-600 transition-all resize-none"
-                  placeholder="Tell me about your project or enquiry..."
+                  placeholder="What's on your mind? A project, a question, or just want to connect — all good."
                 />
               </div>
+
+              {status === "success" && (
+                <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
+                  Thanks for reaching out! I&apos;ll get back to you soon 👋
+                </p>
+              )}
+              {status === "error" && (
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Hmm, something went wrong. Try reaching me directly on{" "}
+                  <a
+                    href={personal.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    LinkedIn
+                  </a>
+                  .
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-xl hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all duration-200"
+                disabled={status === "sending" || status === "success"}
+                className="w-full py-3.5 px-6 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-xl hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {submitted ? "Opening mail client..." : "Send Message"}
+                {status === "sending" ? "Sending…" : status === "success" ? "Sent!" : "Send Message"}
               </button>
             </motion.form>
           </div>
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function EnvelopeIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-    </svg>
   );
 }
 

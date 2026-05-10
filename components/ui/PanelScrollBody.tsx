@@ -15,7 +15,11 @@ export default function PanelScrollBody({ children }: { children: React.ReactNod
   return (
     <div className="relative flex-1 overflow-hidden">
       {/* Scroll container */}
-      <div className="h-full overflow-y-auto" onScroll={handleScroll}>
+      <div
+        className="h-full overflow-y-auto"
+        onScroll={handleScroll}
+        style={{ WebkitOverflowScrolling: "touch" }}
+      >
 
         {/* "scroll to explore" hint */}
         <div

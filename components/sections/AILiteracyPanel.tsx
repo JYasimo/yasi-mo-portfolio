@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import PanelScrollBody from "@/components/ui/PanelScrollBody";
 import { cn } from "@/lib/utils";
@@ -237,6 +237,7 @@ function ImageCarousel({
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
   const [timerKey, setTimerKey] = useState(0);
+  const touchStartX = useRef(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -263,7 +264,13 @@ function ImageCarousel({
   };
 
   return (
-    <figure>
+    <figure
+      onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        const diff = touchStartX.current - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) diff > 0 ? next() : prev();
+      }}
+    >
       <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm bg-slate-50 dark:bg-slate-800">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.div

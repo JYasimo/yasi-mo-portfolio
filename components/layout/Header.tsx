@@ -91,12 +91,12 @@ export default function Header() {
             transition={{ duration: 0.2 }}
             className="md:hidden bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800"
           >
-            <ul className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+            <ul className="max-w-6xl mx-auto px-6 py-3 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="w-full text-left px-3 py-2.5 text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all"
+                    className="w-full text-left px-3 min-h-[44px] flex items-center text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all"
                   >
                     {link.label}
                   </button>

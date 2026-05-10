@@ -5,11 +5,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
 
   ::selection {
